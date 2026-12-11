@@ -1,0 +1,18 @@
+name: tcit-tech-challenge
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: posts_user
+      POSTGRES_PASSWORD: posts_pass
+      POSTGRES_DB: posts_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Schema and seed: they only run the first time the volume is created
+      - ./backend/db/init:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:
