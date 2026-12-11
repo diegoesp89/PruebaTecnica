@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post as HttpPost } from '@nestjs/common';
 import { PostsService } from './posts.service';
-import { Post } from './post.entity';
-import { CreatePostDto } from './create-post.dto';
+import { Post } from './entities/post.entity';
+import { CreatePostDto } from './dto/create-post.dto';
 
 @Controller('posts')
 export class PostsController {

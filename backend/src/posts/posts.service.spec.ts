@@ -1,5 +1,5 @@
 import { PostsService } from './posts.service';
-import { Post } from './post.entity';
+import { Post } from './entities/post.entity';
 import { Repository } from 'typeorm';
 import { NotFoundException, Logger } from '@nestjs/common';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

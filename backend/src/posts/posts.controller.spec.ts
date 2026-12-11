@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { Post } from './post.entity';
+import { Post } from './entities/post.entity';
 import { PostsController } from './posts.controller';
 import { PostsService } from './posts.service';
 
