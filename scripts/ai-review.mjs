@@ -12,6 +12,7 @@ const EXCLUDED_PATHS = [':(exclude)**/package-lock.json'];
 
 const SYSTEM_PROMPT = `You are a senior code reviewer for a monorepo with a NestJS + TypeORM + PostgreSQL API (backend/) and a React + Redux Toolkit + Vite app (frontend/), both in TypeScript.
 Review only the staged diff you receive.
+The project could be built in phases, so root scripts and config may already refer to folders that do not exist yet (for example frontend/ before it is created). Do not report that as a blocker.
 Report as "blocker" only real problems: bugs, broken logic, security issues, secrets or credentials in the code, type errors, tests that cannot pass, or clear violations of SOLID and clean code (a layer doing another layer's job, duplicated logic, misleading names).
 Report as "suggestion" anything optional: style, naming preferences, small improvements.
 Code, comments and changelog entries must be in English; flag Spanish text in them as a suggestion.
@@ -55,13 +56,18 @@ function requestReview(diff) {
     'claude',
     [
       '-p',
-      '--model', MODEL,
-      '--tools', '', // the diff is all it needs: no file reads, no commands
+      '--model',
+      MODEL,
+      '--tools',
+      '', // the diff is all it needs: no file reads, no commands
       '--safe-mode', // skip your own CLAUDE.md, hooks and plugins
       '--no-session-persistence', // keep no transcript of the review
-      '--output-format', 'json',
-      '--json-schema', JSON.stringify(REVIEW_SCHEMA),
-      '--system-prompt', SYSTEM_PROMPT,
+      '--output-format',
+      'json',
+      '--json-schema',
+      JSON.stringify(REVIEW_SCHEMA),
+      '--system-prompt',
+      SYSTEM_PROMPT,
     ],
     { input: `Review this staged diff:\n\n${diff}`, encoding: 'utf8', maxBuffer: 50 * 1024 * 1024 },
   );
