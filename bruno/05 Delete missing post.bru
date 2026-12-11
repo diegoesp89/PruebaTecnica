@@ -1,0 +1,21 @@
+meta {
+  name: Delete missing post
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/posts/{{postId}}
+  body: none
+  auth: none
+}
+
+docs {
+  Runs after "Delete post", so postId points to a post that no longer exists.
+}
+
+tests {
+  test("returns 404 when the post does not exist", function () {
+    expect(res.status).to.equal(404);
+  });
+}

@@ -1,0 +1,18 @@
+meta {
+  name: Delete post
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/posts/{{postId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 200 with the deleted post, including its id", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.id).to.equal(bru.getVar("postId"));
+  });
+}

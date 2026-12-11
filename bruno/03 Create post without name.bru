@@ -1,0 +1,24 @@
+meta {
+  name: Create post without name
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/posts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "description": "Sin nombre"
+  }
+}
+
+tests {
+  test("returns 400 because name is required", function () {
+    expect(res.status).to.equal(400);
+    expect(res.body.message).to.include("name should not be empty");
+  });
+}

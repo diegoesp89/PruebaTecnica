@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-11
+
+### Added
+- `README.md`: requirements, development environment, development plan, how it was built, setup, environment variables, API, backend structure, tests, code quality hook, technical decisions, problems found and versioning.
+- Bruno collection in `bruno/` with the `local` environment: list, create, create without name (400), delete, and delete the same post again (404), each with a test.
+
 ## [0.2.0] - 2026-12-11
 
 ### Added
