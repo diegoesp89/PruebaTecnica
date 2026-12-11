@@ -2,6 +2,7 @@ import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { HttpLoggerMiddleware } from './common/http-logger.middleware';
+import { PostsModule } from './posts/posts.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { HttpLoggerMiddleware } from './common/http-logger.middleware';
         synchronize: false,
       }),
     }),
+    PostsModule,
   ],
 })
 export class AppModule implements NestModule {

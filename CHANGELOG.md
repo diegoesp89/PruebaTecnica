@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0] - 2026-12-11
+
+### Added
+- `GET /api/posts` returns all posts.
+- `POST /api/posts` creates a post and returns it.
+- `DELETE /api/posts/:id` deletes a post and returns it (`404` if it does not exist).
+- Body validation: `name` is required (max 255 characters), `description` is optional.
+
 ## [0.0.3] - 2026-12-11
 
 ### Added
