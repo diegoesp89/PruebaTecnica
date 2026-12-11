@@ -1,11 +1,11 @@
-// Pre-commit AI code review: sends the staged diff to Claude.
+// Pre-commit AI code review: sends the staged diff to Claude through the Claude Code CLI (`claude -p`).
+// It uses your Claude plan, so it needs no API key or API credits.
 // No blocking issues -> exit 0 and the commit continues.
 // Blocking issues    -> prints them and exits 1, so the commit is aborted.
-// Nothing is written to disk: the review is only printed on screen.
-import Anthropic from '@anthropic-ai/sdk';
-import { execFileSync } from 'node:child_process';
+// Nothing is written to disk: the review is only printed on screen and the session is not saved.
+import { execFileSync, spawnSync } from 'node:child_process';
 
-const MODEL = 'claude-opus-5-5';
+const MODEL = 'opus';
 
 // Generated files that add noise to the review
 const EXCLUDED_PATHS = [':(exclude)**/package-lock.json'];
@@ -50,34 +50,43 @@ function getStagedDiff() {
   });
 }
 
-async function requestReview(diff) {
-  const client = new Anthropic();
-  const response = await client.beta.messages.create({
-    model: MODEL,
-    max_tokens: 16000,
-    // If the model declines, the API retries the same request on a fallback model
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
-    output_config: {
-      effort: 'medium',
-      format: { type: 'json_schema', schema: REVIEW_SCHEMA },
-    },
-    system: SYSTEM_PROMPT,
-    messages: [{ role: 'user', content: `Review this staged diff:\n\n${diff}` }],
-  });
+function requestReview(diff) {
+  const run = spawnSync(
+    'claude',
+    [
+      '-p',
+      '--model', MODEL,
+      '--tools', '', // the diff is all it needs: no file reads, no commands
+      '--safe-mode', // skip your own CLAUDE.md, hooks and plugins
+      '--no-session-persistence', // keep no transcript of the review
+      '--output-format', 'json',
+      '--json-schema', JSON.stringify(REVIEW_SCHEMA),
+      '--system-prompt', SYSTEM_PROMPT,
+    ],
+    { input: `Review this staged diff:\n\n${diff}`, encoding: 'utf8', maxBuffer: 50 * 1024 * 1024 },
+  );
 
-  if (response.stop_reason === 'refusal') {
-    throw new Error('Claude declined to review this diff.');
+  if (run.error?.code === 'ENOENT') {
+    throw new Error('The Claude Code CLI (`claude`) is not installed or not in PATH.');
   }
-  if (response.stop_reason === 'max_tokens') {
-    throw new Error('The review was cut off before it finished.');
+  if (run.error) {
+    throw run.error;
   }
 
-  const text = response.content.find((block) => block.type === 'text');
-  if (!text) {
-    throw new Error('Claude returned no review.');
+  let result;
+  try {
+    result = JSON.parse(run.stdout);
+  } catch {
+    throw new Error((run.stderr || run.stdout || 'Claude Code returned no output.').trim());
   }
-  return JSON.parse(text.text);
+
+  if (result.is_error) {
+    const message = String(result.result ?? 'Claude Code failed.');
+    const hint = /auth|log ?in|oauth/i.test(message) ? '\n  Sign in with `claude auth login`.' : '';
+    throw new Error(`${message}${hint}`);
+  }
+
+  return result.structured_output ?? JSON.parse(result.result);
 }
 
 function printIssues(issues, color) {
@@ -86,39 +95,20 @@ function printIssues(issues, color) {
   }
 }
 
-function describeError(error) {
-  if (error instanceof Anthropic.AuthenticationError) {
-    return 'Claude rejected the credentials. Run `ant auth login` or set ANTHROPIC_API_KEY.';
-  }
-  if (error instanceof Anthropic.RateLimitError) {
-    return 'Claude API rate limit reached. Try again in a moment.';
-  }
-  if (error instanceof Anthropic.APIConnectionError) {
-    return 'Could not reach the Claude API. Check your connection.';
-  }
-  if (error instanceof Anthropic.APIError) {
-    return `Claude API error ${error.status}: ${error.message}`;
-  }
-  if (error instanceof Anthropic.AnthropicError) {
-    return `${error.message}\n  Sign in with \`ant auth login\` or set ANTHROPIC_API_KEY.`;
-  }
-  return error instanceof Error ? error.message : String(error);
-}
-
-async function main() {
+function main() {
   const diff = getStagedDiff();
   if (!diff.trim()) {
     console.log('AI review: no staged changes to review.');
     return 0;
   }
 
-  console.log(`AI review: asking ${MODEL} to review the staged changes...`);
+  console.log(`AI review: asking Claude (${MODEL}) to review the staged changes...`);
 
   let review;
   try {
-    review = await requestReview(diff);
+    review = requestReview(diff);
   } catch (error) {
-    console.error(red(`\n✖ AI review could not run: ${describeError(error)}`));
+    console.error(red(`\n✖ AI review could not run: ${error instanceof Error ? error.message : String(error)}`));
     console.error('  Commit aborted. To commit without the review: git commit --no-verify');
     return 1;
   }
@@ -139,4 +129,4 @@ async function main() {
   return 0;
 }
 
-process.exitCode = await main();
+process.exitCode = main();
