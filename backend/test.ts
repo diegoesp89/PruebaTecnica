@@ -1,0 +1,1 @@
+this is a bad code to test the husky config for code review
