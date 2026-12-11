@@ -6,10 +6,10 @@
     "dev:api": "npm --prefix backend run dev",
     "dev:web": "npm --prefix frontend run dev",
     "test": "npm --prefix backend test && npm --prefix frontend test",
-    "db:up": "docker compose up -d db",
-    "db:reset": "docker compose down -v && docker compose up -d db",
-    "docker:up": "docker compose up -d --build",
-    "docker:down": "docker compose down",
+    "db:up": "docker compose --env-file backend/.env up -d db",
+    "db:reset": "docker compose --env-file backend/.env down -v && docker compose --env-file backend/.env up -d db",
+    "docker:up": "docker compose --env-file backend/.env up -d --build",
+    "docker:down": "docker compose --env-file backend/.env down",
     "prepare": "husky",
     "lint": "eslint .",
     "format": "prettier --write ."
@@ -35,5 +35,5 @@
       "prettier --write"
     ]
   },
-  "version": "0.1.2"
+  "version": "0.2.0"
 }
