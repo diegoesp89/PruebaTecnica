@@ -213,4 +213,4 @@ Varios de estos los detectó el hook de pre-commit antes de llegar al repositori
 
 ## Versiones
 
-Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay dos versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del proyecto, en el `package.json` de la raíz, está en `0.2.1` mientras falta el frontend.
+Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay dos versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del proyecto, en el `package.json` de la raíz, está en `0.2.2` mientras falta el frontend.
