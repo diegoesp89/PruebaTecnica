@@ -9,6 +9,10 @@
     "db:up": "docker compose up -d db",
     "db:reset": "docker compose down -v && docker compose up -d db",
     "docker:up": "docker compose up -d --build",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
   }
 }

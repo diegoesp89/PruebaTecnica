@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.tsbuildinfo
+.DS_Store
+
+# Per-phase snapshots (generated from ORDER.md)
+acum/
