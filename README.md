@@ -47,7 +47,7 @@ En la práctica fui ajustando el orden según lo que iba haciendo falta. Por eje
 - [x] Estado con Redux: store de posts y cliente de la API (la lista se pide una sola vez).
 - [x] Componentes: formulario, filtro local y lista, conectados a la API.
 - [ ] Frontend en Docker: todo el stack levanta con un comando.
-- [ ] Unit tests del frontend.
+- [x] Unit tests del frontend.
 
 ### Extra
 
@@ -190,10 +190,14 @@ El enunciado no los pide, pero me di el lujo de agregarlos como apoyo. No seguí
 
 Era la primera vez que usaba Vitest. En trabajos anteriores usaba Jest, pero me encontré con un problema de compatibilidad: NestJS 12 solo se publica en el formato moderno de módulos (ESM), y Jest no puede cargarlo sin configuración experimental. Vitest sí lo soporta de fábrica, así que me cambié y funcionó sin problemas.
 
-Unit tests con Vitest para el servicio, el controlador y el logger. Las dependencias se reemplazan con fakes, así que no necesitan base de datos:
+**Backend:** unit tests con Vitest para el servicio, el controlador y el logger. Las dependencias se reemplazan con fakes, así que no necesitan base de datos.
+
+**Frontend:** Vitest con Testing Library para el slice de posts, las llamadas a la API y la app completa. Cubren, entre otras cosas, que la lista se pida una sola vez (incluso con `StrictMode`) y que el filtro con "Buscar" no llame a la API. `fetch` y `postsApi` se simulan, así que no necesitan el backend corriendo.
 
 ```bash
-npm --prefix backend test
+npm --prefix backend test    # solo backend
+npm --prefix frontend test   # solo frontend
+npm test                     # todo junto
 ```
 
 ## Calidad de código en cada commit
@@ -231,4 +235,4 @@ Varios de estos los detectó el hook de pre-commit antes de llegar al repositori
 
 ## Versiones
 
-Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay dos versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del proyecto, en el `package.json` de la raíz, está en `0.3.1` mientras falta el frontend.
+Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay dos versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del proyecto, en el `package.json` de la raíz, está en `0.3.3` mientras falta el frontend.
