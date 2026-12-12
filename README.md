@@ -43,9 +43,9 @@ En la práctica fui ajustando el orden según lo que iba haciendo falta. Por eje
 
 ### Frontend
 
-- [ ] Boilerplate del frontend: React + Vite + TypeScript.
-- [ ] Estado con Redux: store de posts y cliente de la API (la lista se pide una sola vez).
-- [ ] Componentes: formulario, filtro local y lista, conectados a la API.
+- [x] Boilerplate del frontend: React + Vite + TypeScript.
+- [x] Estado con Redux: store de posts y cliente de la API (la lista se pide una sola vez).
+- [x] Componentes: formulario, filtro local y lista, conectados a la API.
 - [ ] Frontend en Docker: todo el stack levanta con un comando.
 - [ ] Unit tests del frontend.
 
@@ -213,4 +213,4 @@ Varios de estos los detectó el hook de pre-commit antes de llegar al repositori
 
 ## Versiones
 
-Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay dos versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del proyecto, en el `package.json` de la raíz, está en `0.2.3` mientras falta el frontend.
+Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay dos versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del proyecto, en el `package.json` de la raíz, está en `0.3.0` mientras falta el frontend.

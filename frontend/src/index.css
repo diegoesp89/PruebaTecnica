@@ -1,0 +1,26 @@
+body {
+  font-family: sans-serif;
+}
+main {
+  max-width: 720px;
+  margin: 40px auto;
+  display: grid;
+  gap: 16px;
+}
+form {
+  display: flex;
+  gap: 8px;
+}
+input {
+  flex: 1;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 6px;
+  text-align: left;
+  border: 1px solid #ccc;
+}

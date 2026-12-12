@@ -5,17 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-11
+
+### Added
+- Post form, name filter with a "Buscar" button and posts list with a delete button, connected to the API.
+- The posts list is fetched only once per page load.
+- Basic stylesheet for the layout.
+
 ## [0.2.3] - 2026-12-11
 
 ### Added
-- Frontend API client for posts (`frontend/src/api.ts`).
-- Redux store with a posts slice: fetch (once per page load), create, delete and the local filter.
-- `frontend/package.json` moves to 0.0.3.
+- API client for posts in the frontend.
+- Redux store with a posts slice: fetch, create, delete and the local filter.
 
 ## [0.2.2] - 2026-12-11
 
 ### Added
-- Frontend boilerplate in `frontend/`: React + Vite + TypeScript, with its own version starting at 0.0.1.
+- Frontend boilerplate in `frontend/`: React + Vite + TypeScript.
 - Vite dev server proxy from `/api` to the API on `127.0.0.1:3001`.
 
 ### Changed
@@ -32,9 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Backend `Dockerfile` and `.dockerignore`.
 - `api` service in Docker Compose: the API and the database start together with `npm run docker:up`.
-
-### Changed
-- The backend is complete: `backend/package.json` moves to 1.0.0.
 
 ## [0.1.3] - 2026-12-11
 
