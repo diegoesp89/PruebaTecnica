@@ -46,7 +46,7 @@ En la práctica fui ajustando el orden según lo que iba haciendo falta. Por eje
 - [x] Boilerplate del frontend: React + Vite + TypeScript.
 - [x] Estado con Redux: store de posts y cliente de la API (la lista se pide una sola vez).
 - [x] Componentes: formulario, filtro local y lista, conectados a la API.
-- [ ] Frontend en Docker: todo el stack levanta con un comando.
+- [x] Frontend en Docker: todo el stack levanta con un comando.
 - [x] Unit tests del frontend.
 
 ### Extra
@@ -70,10 +70,10 @@ npm run db:up        # levanta PostgreSQL con la tabla y los datos de ejemplo
 npm run dev:api      # API en modo watch en http://127.0.0.1:3001/api
 ```
 
-O todo en Docker (base de datos + API):
+O todo en Docker (base de datos + API + frontend):
 
 ```bash
-npm run docker:up    # construye la imagen de la API y levanta ambos servicios
+npm run docker:up    # construye las imágenes y levanta los tres servicios; la app queda en http://localhost:8080
 npm run docker:down  # los detiene
 ```
 
@@ -235,4 +235,4 @@ Varios de estos los detectó el hook de pre-commit antes de llegar al repositori
 
 ## Versiones
 
-Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay dos versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del proyecto, en el `package.json` de la raíz, está en `0.3.3` mientras falta el frontend.
+Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay tres versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del frontend, en `frontend/package.json`, y la del proyecto, en el `package.json` de la raíz, llegaron a `1.0.0` cuando todo el stack quedó en Docker.
