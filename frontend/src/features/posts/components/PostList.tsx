@@ -1,5 +1,5 @@
 import { deletePost } from '../postsSlice';
-import { useAppDispatch, useAppSelector } from '../store';
+import { useAppDispatch, useAppSelector } from '../../../app/store';
 
 export function PostList() {
   const dispatch = useAppDispatch();

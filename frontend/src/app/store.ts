@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
-import postsReducer from './postsSlice';
+import postsReducer from '../features/posts/postsSlice';
 
 export const createStore = () =>
   configureStore({

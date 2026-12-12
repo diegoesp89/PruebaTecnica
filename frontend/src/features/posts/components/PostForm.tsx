@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { createPost } from '../postsSlice';
-import { useAppDispatch } from '../store';
+import { useAppDispatch } from '../../../app/store';
 
 export function PostForm() {
   const dispatch = useAppDispatch();

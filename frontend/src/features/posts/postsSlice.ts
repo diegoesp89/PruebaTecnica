@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, isFulfilled, isRejected, PayloadAction } from '@reduxjs/toolkit';
-import { postsApi } from './api';
+import { postsApi } from './postsApi';
 import { Post, NewPost } from './types';
 
 export interface PostsState {

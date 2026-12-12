@@ -2,13 +2,13 @@
 
 Aplicación para crear, listar, filtrar y eliminar posts (nombre y descripción).
 
-El backend es una API JSON en Node.js con NestJS, TypeORM y PostgreSQL. El frontend, en React + Redux, está en desarrollo. Todo vive en un monorepo:
+El backend es una API JSON en Node.js con NestJS, TypeORM y PostgreSQL. El frontend es una app React + Redux Toolkit con Vite. Todo vive en un monorepo:
 
 ```
 .
 ├── backend/            API NestJS + scripts SQL de la base de datos
 ├── bruno/              Colección de Bruno para probar la API
-├── frontend/           App React (próximamente)
+├── frontend/           App React + Redux
 ├── scripts/            Code review con IA usado por el hook de pre-commit
 ├── docker-compose.yml  PostgreSQL y la API
 └── package.json        Scripts para todo el proyecto
@@ -166,6 +166,24 @@ backend/
 
 La tabla la crea `backend/db/init/01_schema.sql` (TypeORM corre con `synchronize: false`). Para recrear la base desde cero: `npm run db:reset`.
 
+## Estructura del frontend
+
+También organizado por feature, con la convención de Redux Toolkit:
+
+```
+frontend/src/
+├── main.tsx                       Monta la app con el Provider de Redux
+├── App.tsx                        Pide la lista al cargar y arma la página: filtro, lista y formulario
+├── index.css                      Estilos mínimos de layout
+├── app/store.ts                   Store de Redux y hooks tipados
+├── api/client.ts                  fetch a /api y manejo de errores
+└── features/posts/
+    ├── types.ts                   Post y NewPost
+    ├── postsApi.ts                Llamadas a los endpoints de posts
+    ├── postsSlice.ts              Estado, thunks y reducers de posts
+    └── components/                PostFilter, PostList y PostForm
+```
+
 ## Tests
 
 El enunciado no los pide, pero me di el lujo de agregarlos como apoyo. No seguí TDD: los escribí después del código. En otro contexto los habría hecho desde las primeras fases.
@@ -213,4 +231,4 @@ Varios de estos los detectó el hook de pre-commit antes de llegar al repositori
 
 ## Versiones
 
-Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay dos versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del proyecto, en el `package.json` de la raíz, está en `0.3.0` mientras falta el frontend.
+Cada avance sube la versión en `package.json` siguiendo [Semantic Versioning](https://semver.org/) y queda registrado en [CHANGELOG.md](CHANGELOG.md), con el formato estándar de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Hay dos versiones: la del backend, en `backend/package.json`, llegó a `1.0.0` al quedar completo y en Docker; la del proyecto, en el `package.json` de la raíz, está en `0.3.1` mientras falta el frontend.

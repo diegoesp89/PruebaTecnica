@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { setFilter } from '../postsSlice';
-import { useAppDispatch, useAppSelector } from '../store';
+import { useAppDispatch, useAppSelector } from '../../../app/store';
 
 export function PostFilter() {
   const dispatch = useAppDispatch();

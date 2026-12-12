@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { PostFilter } from './components/PostFilter';
-import { PostList } from './components/PostList';
-import { fetchPosts } from './postsSlice';
-import { useAppDispatch, useAppSelector } from './store';
-import { PostForm } from './components/PostForm';
+import { PostFilter } from './features/posts/components/PostFilter';
+import { PostList } from './features/posts/components/PostList';
+import { fetchPosts } from './features/posts/postsSlice';
+import { useAppDispatch, useAppSelector } from './app/store';
+import { PostForm } from './features/posts/components/PostForm';
 
 export function App() {
   const dispatch = useAppDispatch();
