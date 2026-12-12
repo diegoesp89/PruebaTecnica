@@ -14,6 +14,12 @@ El backend es una API JSON en Node.js con NestJS, TypeORM y PostgreSQL. El front
 └── package.json        Scripts para todo el proyecto
 ```
 
+## Demo en línea
+
+El proyecto va a estar publicado por un par de semanas en https://tcit-challenge.strife.cl.
+
+Lo alojo en una máquina virtual de GCP asociada a mi dominio personal, strife.cl. Ahí también tengo un CV virtual interactivo con una API funcional, y la uso para proyectos personales, pruebas de concepto y para probar cosas de cloud y de programación en general. Es mi sandbox, funcional y práctico.
+
 ## Requisitos
 
 - Node.js 22.22.1 o superior (es la versión mínima de las herramientas del hook de commit)
